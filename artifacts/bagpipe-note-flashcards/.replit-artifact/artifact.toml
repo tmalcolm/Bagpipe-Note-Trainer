@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Bagpipe Note Flashcards"
+description = "An installable, offline-capable flashcard app for learning to read Great Highland bagpipe sheet music."
+version = "1.0.0"
+id = "artifacts/bagpipe-note-flashcards"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19704
+
+[services.development]
+run = "pnpm --filter @workspace/bagpipe-note-flashcards run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bagpipe-note-flashcards", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/bagpipe-note-flashcards/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19704"
+BASE_PATH = "/"
