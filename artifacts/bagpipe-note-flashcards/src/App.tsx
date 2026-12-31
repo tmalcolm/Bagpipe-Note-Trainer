@@ -122,7 +122,6 @@ function Home() {
           <div className="select-area">
             <div className="select-heading">
               <h2 className="select-title">Choose a note</h2>
-              <span className="keyboard-hint">Select with 1–9 on your keyboard</span>
             </div>
             <div className="answers-grid" role="group" aria-label="Nine note choices">
               {optionOrder.map((noteIndex) => (
