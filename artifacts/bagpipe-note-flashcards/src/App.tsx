@@ -121,7 +121,9 @@ function Home() {
           </div>
           <div className="select-area">
             <div className="select-heading">
-              <h2 className="select-title">Choose a note</h2>
+              <h2 className={`feedback ${isCorrect ? 'good' : checked ? '' : 'neutral'}`} role="status" aria-live="polite" data-testid="status-answer">
+                {feedback || (selected === null ? 'Choose your answer when you’re ready.' : 'Answer selected. Check when you’re ready.')}
+              </h2>
             </div>
             <div className="answers-grid" role="group" aria-label="Nine note choices">
               {optionOrder.map((noteIndex) => (
@@ -143,9 +145,6 @@ function Home() {
               ))}
             </div>
             <div className="action-row">
-              <p className={`feedback ${isCorrect ? 'good' : checked ? '' : 'neutral'}`} role="status" aria-live="polite" data-testid="status-answer">
-                {feedback || (selected === null ? 'Choose your answer when you’re ready.' : 'Answer selected. Check when you’re ready.')}
-              </p>
               {isCorrect ? (
                 <button type="button" className="primary-action" onClick={nextCard} data-testid="button-next-card">
                   Next card <span className="action-arrow" aria-hidden="true">→</span>
