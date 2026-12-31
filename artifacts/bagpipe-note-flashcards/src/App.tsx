@@ -16,11 +16,11 @@ const queryClient = new QueryClient();
 
 const NOTES = [
   { name: 'Low G', y: 118 },
-  { name: 'Low A', y: 128 },
+  { name: 'Low A', y: 108 },
   { name: 'B', y: 98 },
-  { name: 'C', y: 108 },
+  { name: 'C', y: 88 },
   { name: 'D', y: 78 },
-  { name: 'E', y: 88 },
+  { name: 'E', y: 68 },
   { name: 'F', y: 58 },
   { name: 'High G', y: 48 },
   { name: 'High A', y: 38 },
@@ -42,17 +42,18 @@ function shuffleNotes(notes: number[]) {
 
 function StaffCard({ noteIndex }: { noteIndex: number }) {
   const y = NOTES[noteIndex].y;
+  const noteX = 220;
   return (
     <svg className="staff-svg" viewBox="0 0 640 190" role="img" aria-label="A single note on a five-line treble staff">
       <g className="staff-lines">
         {[58, 78, 98, 118, 138].map((line) => <line key={line} x1="80" y1={line} x2="558" y2={line} />)}
       </g>
       <text className="clef" x="83" y="140">𝄞</text>
-      {noteIndex === 8 && <line className="ledger" x1="350" y1="38" x2="407" y2="38" />}
-      <ellipse className="note-head" cx="379" cy={y} rx="10.5" ry="7.3" transform={`rotate(-18 379 ${y})`} />
+      {noteIndex === 8 && <line className="ledger" x1={noteX - 29} y1="38" x2={noteX + 28} y2="38" />}
+      <ellipse className="note-head" cx={noteX} cy={y} rx="10.5" ry="7.3" transform={`rotate(-18 ${noteX} ${y})`} />
       {y >= 98
-        ? <line className="note-stem" x1="389" y1={y} x2="389" y2={y - 57} />
-        : <line className="note-stem" x1="369" y1={y} x2="369" y2={y + 57} />}
+        ? <line className="note-stem" x1={noteX + 10} y1={y} x2={noteX + 10} y2={y - 57} />
+        : <line className="note-stem" x1={noteX - 10} y1={y} x2={noteX - 10} y2={y + 57} />}
     </svg>
   );
 }
