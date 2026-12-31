@@ -443,19 +443,10 @@ button { font: inherit; }
 .brand-mark { width:35px;height:35px;display:grid;place-items:center;background:#286249;color:#f8f5e9;border-radius:10px;font-family:var(--app-font-serif);font-size:22px; }
 .brand-name { font-size:14px;font-weight:700;letter-spacing:-.02em; }
 .brand-sub { color:#88877d;font-size:12px;margin-left:4px;font-weight:400; }
-.header-tag { font:10px var(--app-font-mono); letter-spacing:.12em; text-transform:uppercase;color:#7e887f; }
 .main-wrap { max-width:900px;margin:0 auto;padding-top:48px; }
-.intro-row {display:flex;justify-content:space-between;align-items:end;margin-bottom:27px;}
-.eyebrow {font:10px var(--app-font-mono);letter-spacing:.17em;text-transform:uppercase;color:#748276;margin:0 0 10px;}
-.page-title {font:normal clamp(34px,5vw,48px)/.98 var(--app-font-serif);letter-spacing:-.025em;color:#254638;margin:0;}
-.intro-note {font-size:13px;color:#777b71;margin:10px 0 0;}
-.round-count {display:flex;align-items:center;gap:9px;font:11px var(--app-font-mono);color:#788279;padding-bottom:4px;}
+.round-count {display:flex;align-items:center;gap:9px;font:11px var(--app-font-mono);color:#788279;}
 .count-dot {width:7px;height:7px;background:#c89c55;border-radius:50%;}
 .quiz-panel {background:#fffefb;border:1px solid #e1ded3;border-radius:7px;box-shadow:0 12px 38px rgba(46,58,47,.045);overflow:hidden;}
-.panel-top {height:54px;padding:0 24px;border-bottom:1px solid #ebe8df;display:flex;align-items:center;justify-content:space-between;}
-.panel-label {font:10px var(--app-font-mono);letter-spacing:.12em;text-transform:uppercase;color:#727d72;}
-.panel-badge {font:10px var(--app-font-mono);color:#879087;display:flex;align-items:center;gap:7px;}
-.panel-badge:before {content:"";width:6px;height:6px;border-radius:50%;background:#819c83;}
 .score-stage {padding:31px 34px 27px;background:linear-gradient(180deg,#fffefb 0%,#fcfbf6 100%);}
 .staff-caption {display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;}
 .staff-title {font:italic 19px var(--app-font-serif);color:#425b4d;}
@@ -475,8 +466,6 @@ button { font: inherit; }
 .answer-button {min-height:48px;border:1px solid #dfded4;background:#fffefa;border-radius:4px;color:#425448;cursor:pointer;transition:background .16s,border-color .16s,color .16s,transform .16s;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;}
 .answer-button:hover {border-color:#8da392;background:#f6f7f1;transform:translateY(-1px);}
 .answer-button[aria-pressed="true"] {background:#e8efe8;border-color:#50735e;color:#234a37;box-shadow:inset 0 0 0 1px #50735e;}
-.answer-key {font:9px var(--app-font-mono);color:#a3a398;}
-.answer-button[aria-pressed="true"] .answer-key {color:#63806d;}
 .action-row {margin-top:19px;display:flex;justify-content:space-between;align-items:center;gap:16px;}
 .feedback {font-size:13px;min-height:20px;color:#8c5149;}
 .feedback.good {color:#286249;}
@@ -490,9 +479,9 @@ button { font: inherit; }
 .foot-mark:before {content:"";width:17px;height:1px;background:#b7b9ac;}
 button:focus-visible {outline:3px solid #bd995c;outline-offset:3px;}
 @media(max-width:640px) {
- .app-shell{padding:0 16px 24px}.topbar{height:62px}.header-tag{display:none}.main-wrap{padding-top:33px}
- .intro-row{align-items:start;margin-bottom:22px}.page-title{font-size:39px}.round-count{font-size:10px;gap:6px}
- .panel-top{height:47px;padding:0 16px}.score-stage{padding:23px 16px 20px}.staff-frame{height:175px}.staff-svg{height:164px}
+ .app-shell{padding:0 16px 24px}.topbar{height:62px}.main-wrap{padding-top:33px}
+ .brand{gap:8px}.brand-mark{width:32px;height:32px}.brand-sub{font-size:11px}.round-count{font-size:10px;gap:6px}
+ .score-stage{padding:23px 16px 20px}.staff-frame{height:175px}.staff-svg{height:164px}
  .clef{font-size:82px}.select-area{padding:21px 16px 22px}.answers-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .answer-button{min-height:46px;font-size:12px}.action-row{align-items:stretch;flex-direction:column-reverse;gap:10px}.primary-action{width:100%}
  .feedback{min-height:18px}.footnote{font-size:9px;gap:8px}.keyboard-hint{max-width:110px;text-align:right;line-height:1.45}

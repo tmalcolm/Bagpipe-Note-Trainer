@@ -31,6 +31,15 @@ function pickNote(previous: number) {
   return choices[Math.floor(Math.random() * choices.length)];
 }
 
+function shuffleNotes(notes: number[]) {
+  const shuffled = [...notes];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
 function StaffCard({ noteIndex }: { noteIndex: number }) {
   const y = NOTES[noteIndex].y;
   return (
@@ -50,6 +59,7 @@ function StaffCard({ noteIndex }: { noteIndex: number }) {
 
 function Home() {
   const [noteIndex, setNoteIndex] = useState(() => pickNote(-1));
+  const [optionOrder, setOptionOrder] = useState(() => NOTES.map((_, index) => index));
   const [selected, setSelected] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [feedback, setFeedback] = useState('');
@@ -61,6 +71,7 @@ function Home() {
     if (selected === noteIndex) {
       setChecked(true);
       setFeedback(`That’s right — ${NOTES[noteIndex].name}.`);
+      setOptionOrder((current) => shuffleNotes(current));
     } else {
       setFeedback('Not quite. Give it another try.');
     }
@@ -77,7 +88,7 @@ function Home() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (/^[1-9]$/.test(event.key) && !event.metaKey && !event.ctrlKey && !event.altKey && !checked) {
-        setSelected(Number(event.key) - 1);
+        setSelected(optionOrder[Number(event.key) - 1]);
         setFeedback('');
       } else if (event.key === 'Enter') {
         if (isCorrect) nextCard();
@@ -86,33 +97,21 @@ function Home() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [checked, selected, noteIndex, isCorrect]);
+  }, [checked, selected, noteIndex, isCorrect, optionOrder]);
 
   return (
     <div className="app-shell">
       <header className="topbar">
-        <a className="brand" href={import.meta.env.BASE_URL} aria-label="Fieldnote, bagpipe note practice">
+        <a className="brand" href={import.meta.env.BASE_URL} aria-label="Fieldnote, note flash cards">
           <span className="brand-mark" aria-hidden="true">♪</span>
-          <span className="brand-name">Fieldnote<span className="brand-sub"> / note practice</span></span>
+          <span className="brand-name">Fieldnote<span className="brand-sub"> / note flash cards</span></span>
         </a>
-        <span className="header-tag">Great Highland bagpipe · written pitch</span>
+        <div className="round-count" aria-label={`Card ${cardsSeen}`}>
+          <span className="count-dot" aria-hidden="true" /> CARD {String(cardsSeen).padStart(2, '0')}
+        </div>
       </header>
       <main className="main-wrap">
-        <div className="intro-row">
-          <div>
-            <p className="eyebrow">A little practice, every day</p>
-            <h1 className="page-title">Read the note.</h1>
-            <p className="intro-note">Name the written note on the stave.</p>
-          </div>
-          <div className="round-count" aria-label={`Card ${cardsSeen}`}>
-            <span className="count-dot" aria-hidden="true" /> CARD {String(cardsSeen).padStart(2, '0')}
-          </div>
-        </div>
         <section className="quiz-panel" aria-label="Note flashcard">
-          <div className="panel-top">
-            <span className="panel-label">Treble clef · one note</span>
-            <span className="panel-badge">Practice mode</span>
-          </div>
           <div className="score-stage">
             <div className="staff-caption">
               <span className="staff-title">What note is this?</span>
@@ -126,22 +125,21 @@ function Home() {
               <span className="keyboard-hint">Select with 1–9 on your keyboard</span>
             </div>
             <div className="answers-grid" role="group" aria-label="Nine note choices">
-              {NOTES.map((note, index) => (
+              {optionOrder.map((noteIndex) => (
                 <button
-                  key={note.name}
+                  key={NOTES[noteIndex].name}
                   type="button"
                   className="answer-button"
-                  aria-pressed={selected === index}
-                  aria-label={`${note.name}, option ${index + 1}`}
-                  data-testid={`answer-note-${index}`}
+                  aria-pressed={selected === noteIndex}
+                  aria-label={NOTES[noteIndex].name}
+                  data-testid={`answer-note-${noteIndex}`}
                   onClick={() => {
                     if (checked) return;
-                    setSelected(index);
+                    setSelected(noteIndex);
                     setFeedback('');
                   }}
                 >
-                  <span className="answer-key" aria-hidden="true">{index + 1}</span>
-                  <span>{note.name}</span>
+                  <span>{NOTES[noteIndex].name}</span>
                 </button>
               ))}
             </div>
