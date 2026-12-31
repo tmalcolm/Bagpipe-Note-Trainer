@@ -42,13 +42,12 @@ function shuffleNotes(notes: number[]) {
 
 function StaffCard({ noteIndex }: { noteIndex: number }) {
   const y = NOTES[noteIndex].y;
-  const noteX = 220;
+  const noteX = 319;
   return (
-    <svg className="staff-svg" viewBox="0 0 640 190" role="img" aria-label="A single note on a five-line treble staff">
+    <svg className="staff-svg" viewBox="0 0 640 190" role="img" aria-label="A single note on a five-line staff">
       <g className="staff-lines">
         {[58, 78, 98, 118, 138].map((line) => <line key={line} x1="80" y1={line} x2="558" y2={line} />)}
       </g>
-      <text className="clef" x="83" y="140">𝄞</text>
       {noteIndex === 8 && <line className="ledger" x1={noteX - 29} y1="38" x2={noteX + 28} y2="38" />}
       <ellipse className="note-head" cx={noteX} cy={y} rx="10.5" ry="7.3" transform={`rotate(-18 ${noteX} ${y})`} />
       {y >= 98

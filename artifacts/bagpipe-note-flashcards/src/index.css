@@ -457,7 +457,6 @@ button { font: inherit; }
 .note-head {fill:#294c3b;stroke:#294c3b;stroke-width:1.4;}
 .note-stem {stroke:#294c3b;stroke-width:2.1;stroke-linecap:round;}
 .ledger {stroke:#6b806e;stroke-width:1.15;}
-.clef {font-family:'Noto Music','Bravura',serif;font-size:94px;fill:#455b4c;}
 .select-area {padding:24px 34px 30px;}
 .select-heading {display:flex;justify-content:space-between;align-items:baseline;margin-bottom:15px;}
 .select-title {font-size:13px;font-weight:600;color:#304a3c;margin:0;}
@@ -481,7 +480,7 @@ button:focus-visible {outline:3px solid #bd995c;outline-offset:3px;}
  .app-shell{padding:0 16px 24px}.topbar{height:62px}.main-wrap{padding-top:33px}
  .brand{gap:8px}.brand-mark{width:32px;height:32px}.brand-sub{font-size:11px}.round-count{font-size:10px;gap:6px}
  .score-stage{padding:23px 16px 20px}.staff-frame{height:175px}.staff-svg{height:164px}
- .clef{font-size:82px}.select-area{padding:21px 16px 22px}.answers-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .select-area{padding:21px 16px 22px}.answers-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .answer-button{min-height:46px;font-size:12px}.action-row{align-items:stretch;flex-direction:column-reverse;gap:10px}.primary-action{width:100%}
   .feedback{min-height:18px}.footnote{font-size:9px;gap:8px}
 }
