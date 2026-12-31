@@ -71,7 +71,6 @@ function Home() {
     if (selected === noteIndex) {
       setChecked(true);
       setFeedback(`That’s right — ${NOTES[noteIndex].name}.`);
-      setOptionOrder((current) => shuffleNotes(current));
     } else {
       setFeedback('Not quite. Give it another try.');
     }
@@ -79,6 +78,7 @@ function Home() {
 
   const nextCard = () => {
     setNoteIndex((previous) => pickNote(previous));
+    setOptionOrder((current) => shuffleNotes(current));
     setSelected(null);
     setChecked(false);
     setFeedback('');
