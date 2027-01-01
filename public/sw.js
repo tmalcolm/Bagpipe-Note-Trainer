@@ -3,6 +3,8 @@ const BASE_URL = new URL(self.registration.scope);
 const SHELL_URLS = [
   BASE_URL.href,
   new URL('manifest.webmanifest', BASE_URL).href,
+  new URL('icons/icon-192.png', BASE_URL).href,
+  new URL('icons/icon-512.png', BASE_URL).href,
   new URL('icons/icon-192.svg', BASE_URL).href,
   new URL('icons/icon-512.svg', BASE_URL).href,
 ];
