@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useEffect, useState } from 'react';
+import InstallGuide from '@/components/InstallGuide';
 import {
   Route,
   Switch,
@@ -13,6 +14,20 @@ import {
 } from 'wouter';
 
 const queryClient = new QueryClient();
+
+type InstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+};
+
+function isStandaloneApp() {
+  const standaloneNavigator = navigator as Navigator & { standalone?: boolean };
+  return window.matchMedia('(display-mode: standalone)').matches || standaloneNavigator.standalone === true;
+}
+
+function isGitHubPagesOrigin() {
+  return window.location.hostname.endsWith('.github.io');
+}
 
 const NOTES = [
   { name: 'Low G', y: 118 },
@@ -185,15 +200,60 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
 }
 
 function App() {
+  const [installedMode, setInstalledMode] = useState(isStandaloneApp);
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const isInstallGuidePreview = import.meta.env.DEV && new URLSearchParams(window.location.search).has('install-preview');
+  const showInstallGuide = (isGitHubPagesOrigin() || isInstallGuidePreview) && !installedMode;
+
+  useEffect(() => {
+    const displayMode = window.matchMedia('(display-mode: standalone)');
+    const updateDisplayMode = () => {
+      const standaloneNavigator = navigator as Navigator & { standalone?: boolean };
+      setInstalledMode(displayMode.matches || standaloneNavigator.standalone === true);
+    };
+    displayMode.addEventListener('change', updateDisplayMode);
+    return () => displayMode.removeEventListener('change', updateDisplayMode);
+  }, []);
+
+  useEffect(() => {
+    if (!showInstallGuide) return;
+
+    const captureInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as InstallPromptEvent);
+    };
+    const clearInstallPrompt = () => setInstallPrompt(null);
+
+    window.addEventListener('beforeinstallprompt', captureInstallPrompt);
+    window.addEventListener('appinstalled', clearInstallPrompt);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', captureInstallPrompt);
+      window.removeEventListener('appinstalled', clearInstallPrompt);
+    };
+  }, [showInstallGuide]);
+
+  const promptInstall = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    await installPrompt.userChoice;
+    setInstallPrompt(null);
+  };
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <>
+      {showInstallGuide ? (
+        <InstallGuide onInstall={promptInstall} installPromptAvailable={installPrompt !== null} />
+      ) : (
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+              <Router />
+            </WouterRouter>
+            <Toaster />
+          </TooltipProvider>
+        </QueryClientProvider>
+      )}
+    </>
   );
 }
 

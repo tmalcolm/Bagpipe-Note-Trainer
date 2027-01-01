@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fieldnote-note-practice-v1';
+const CACHE_NAME = 'fieldnote-note-practice-v2';
 const BASE_URL = new URL(self.registration.scope);
 const SHELL_URLS = [
   BASE_URL.href,
