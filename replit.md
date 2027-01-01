@@ -4,6 +4,7 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Run & Operate
 
+- `pnpm --filter @workspace/bagpipe-note-flashcards run dev` — run the flashcard app at `/`
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
@@ -22,7 +23,11 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `src/`, `public/`, and `index.html` — Bagpipe Note Flashcards web app, served from the workspace root
+- `artifacts/bagpipe-note-flashcards/` — flashcard package configuration and its registered artifact service
+- `artifacts/api-server/` — API service
+- `artifacts/mockup-sandbox/` — component preview service
+- `lib/` — shared workspace packages
 
 ## Architecture decisions
 

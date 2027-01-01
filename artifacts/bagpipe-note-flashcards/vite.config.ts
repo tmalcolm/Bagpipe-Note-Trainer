@@ -27,6 +27,8 @@ if (!basePath) {
   );
 }
 
+const projectRoot = path.resolve(import.meta.dirname, '../..');
+
 export default defineConfig({
   base: basePath,
   plugins: [
@@ -38,7 +40,7 @@ export default defineConfig({
       ? [
           await import('@replit/vite-plugin-cartographer').then((m) =>
             m.cartographer({
-              root: path.resolve(import.meta.dirname, '..'),
+              root: projectRoot,
             }),
           ),
           await import('@replit/vite-plugin-dev-banner').then((m) =>
@@ -49,19 +51,14 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': path.resolve(import.meta.dirname, 'src'),
-      '@assets': path.resolve(
-        import.meta.dirname,
-        '..',
-        '..',
-        'attached_assets',
-      ),
+      '@': path.join(projectRoot, 'src'),
+      '@assets': path.join(projectRoot, 'attached_assets'),
     },
     dedupe: ['react', 'react-dom'],
   },
-  root: path.resolve(import.meta.dirname),
+  root: projectRoot,
   build: {
-    outDir: path.resolve(import.meta.dirname, 'dist/public'),
+    outDir: path.join(projectRoot, 'dist/public'),
     emptyOutDir: true,
   },
   server: {

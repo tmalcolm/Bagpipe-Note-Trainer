@@ -17,7 +17,7 @@ run = "pnpm --filter @workspace/bagpipe-note-flashcards run dev"
 [services.production]
 build = [ "pnpm", "--filter", "@workspace/bagpipe-note-flashcards", "run", "build" ]
 serve = "static"
-publicDir = "artifacts/bagpipe-note-flashcards/dist/public"
+publicDir = "dist/public"
 
 [[services.production.rewrites]]
 from = "/*"
