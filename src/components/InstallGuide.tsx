@@ -221,11 +221,11 @@ export default function InstallGuide({ onInstall, installPromptAvailable = false
       <div className="ig-heading">
         <div className="ig-heading-copy">
           <span className="ig-eyebrow" data-testid="text-install-eyebrow">A practice companion, close at hand</span>
-          <h2 id="ig-title" data-testid="text-install-title">Keep Fieldnote nearby.</h2>
+          <h2 id="ig-title" data-testid="text-install-title">Keep Fieldnote flash cards nearby.</h2>
         <p data-testid="text-install-intro">Add it to your home screen or desktop for a focused place to practise — no app store needed. The flashcards open from the installed app, not this browser tab.</p>
         </div>
         <button className="ig-install-button" type="button" onClick={handleInstall} data-testid="button-install-fieldnote">
-          {canPromptInstall ? "Install Fieldnote" : "Show my install steps"}
+          {canPromptInstall ? "Install Flash Cards" : "Show my install steps"}
           <span aria-hidden="true">→</span>
         </button>
       </div>
